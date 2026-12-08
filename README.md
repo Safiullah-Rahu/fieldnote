@@ -2,6 +2,8 @@
 
 **Find the quote you half remember.** Fieldnote is a single-page site for UX researchers and product designers. You type what you remember about a quote in your own words. A small language model running in your browser then ranks interview excerpts by meaning, not by matching words.
 
+**Try it live: [safiullah-rahu.github.io/fieldnote](https://safiullah-rahu.github.io/fieldnote/)** (the first search downloads the 23 MB model once).
+
 - React 19, TypeScript and Vite 8
 - [`@huggingface/transformers`](https://github.com/huggingface/transformers.js) 4 running [`Xenova/all-MiniLM-L6-v2`](https://huggingface.co/Xenova/all-MiniLM-L6-v2) through the `feature-extraction` pipeline, with `q8` weights on the WebAssembly backend
 - All inference runs in a Web Worker, so the page stays responsive on a phone
@@ -66,7 +68,7 @@ The model itself (≈23 MB: `onnx/model_quantized.onnx` plus tokenizer and confi
 Upload the contents of `dist/`. No server code, environment variables or special headers are required. Asset URLs are relative (`base: './'`), so the site works at a domain root or in a sub-folder such as `https://example.github.io/fieldnote/`.
 
 - **Netlify / Cloudflare Pages / Vercel:** build command `npm run build`, output directory `dist`.
-- **GitHub Pages:** run `npm run build` and publish `dist/` (for example with `actions/upload-pages-artifact` + `actions/deploy-pages`).
+- **GitHub Pages:** this repository deploys itself with [`.github/workflows/pages.yml`](.github/workflows/pages.yml) on every push to `main` (Settings → Pages → Source: GitHub Actions). Forks can use the same workflow.
 - **nginx / Apache / S3 / any bucket:** copy `dist/` as is.
 
 Checklist for the host:
@@ -124,6 +126,7 @@ src/
   motion/tokens.ts            shared easing curves and springs
   styles.css                  the notebook look and the CSS animations
 vite.config.ts                self-hosts ONNX Runtime under ./ort/ (dev middleware + build copy)
+.github/workflows/pages.yml   builds and deploys the site to GitHub Pages
 ```
 
 ## Sample-data notes
